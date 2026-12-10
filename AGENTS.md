@@ -2,8 +2,9 @@
 
 **System Media** is a Macro Deck 3 out-of-process plugin (Windows, macOS and Linux) that exposes the operating
 system's media sessions as a Music Player provider. Players the system does not see (SMPlayer, mpv) are
-built in as `Player` classes. [README.md](README.md) is the user-facing guide; this file is the rule set
-for changing the code. Keep it current when a rule stops matching reality.
+built in as `Player` classes. [README.md](README.md) is the short page for users, [docs/guide.md](docs/guide.md)
+the full user guide and [docs/development.md](docs/development.md) how to build, run and pack; this file
+is the rule set for changing the code. Keep it current when a rule stops matching reality.
 
 ## Orientation
 
@@ -33,7 +34,8 @@ src/SystemMedia/
                             mdfind/sips, sound devices through Core Audio
   Players/                  players the system does not see: the Player base class, MpvPlayer, SmPlayer,
                             the watcher that polls each, local sockets and the Qt single-app message
-docs/                       adding-a-player.md, the contributor guide for a new Player
+docs/                       guide.md (the full user guide), development.md (build, run, pack) and
+                            adding-a-player.md (the contributor guide for a new Player)
 tools/StoreCanvas.cs        pads the store screenshots onto a 16:9 canvas (make screenshots STORE=1)
 tests/SystemMedia.Tests/    shared tests, plus Windows/ (Windows build only)
 ```
@@ -185,5 +187,9 @@ something plays. To see real apps, use `make run` while a browser or Spotify pla
 - Work on a branch (`feature/`, `fix/`, `refactor/`, `chore/`, `docs/`, `ci/`), keep changes focused.
 - Do not push or open a pull request unless asked. No AI attribution or co-author trailers.
 - A release is a pushed `vX.Y.Z` tag matching `manifest.json`'s `version` (`make release`).
-- Update README.md when the build, run, packaging or user-facing behaviour changes. Its Privacy section
-  must list every network call and every file the plugin stores (Store guideline 8).
+- README.md is also the plugin's Macro Deck Store page: keep it a short user page (intro, getting
+  started, supported players, problems, privacy, links) with absolute GitHub links only, and put details
+  into `docs/guide.md` and everything for developers into `docs/development.md`.
+- Update README.md, `docs/guide.md` or `docs/development.md` when the build, run, packaging or
+  user-facing behaviour changes. The guide's Privacy section must list every network call and every file
+  the plugin stores, and the README's must name every network call (Store guideline 8).
